@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>주식 히트맵</title>
+<link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<header>
+  <nav id="tabs">
+    <button data-tab="owned" class="on">보유</button>
+    <button data-tab="watch">관심</button>
+    <button data-tab="report">보고</button>
+  </nav>
+  <form method="post" action="/logout"><button class="plain" type="submit">로그아웃</button></form>
+</header>
+<section id="markets"></section>
+<section id="summary"></section>
+<nav id="periods">
+  <button data-p="d" class="on">1일</button>
+  <button data-p="w">1주</button>
+  <button data-p="m">1달</button>
+  <button data-p="ytd">올해</button>
+  <button data-p="pl" id="plBtn">내 평단 대비</button>
+  <button data-p="since" id="sinceBtn" hidden title="관심에 넣은 날 전 종가 대비">등록 후</button>
+</nav>
+<main>
+  <div id="map"><div class="skel" aria-hidden="true"><i></i><i></i><i></i><i></i></div><p class="loading muted">시세 불러오는 중…</p></div>
+  <div id="watch" hidden></div>
+  <div id="report" hidden></div>
+</main>
+<aside id="detail" hidden></aside>
+<footer id="foot"></footer>
+<script src="/app.js"></script>
+</body>
+</html>

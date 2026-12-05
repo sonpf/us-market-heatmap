@@ -1,0 +1,15 @@
+{
+  "updated_at": "2026-12-06T00:00:00+09:00",
+  "source": "sample",
+  "accounts": [
+    {
+      "broker": "Demo",
+      "positions": [
+        { "symbol": "AAPL", "name": "Apple", "shares": 10, "cost_krw": 3000000 },
+        { "symbol": "MSFT", "name": "Microsoft", "shares": 5, "cost_krw": 2800000 },
+        { "symbol": "NVDA", "name": "NVIDIA", "shares": 20, "cost_krw": 3500000 },
+        { "symbol": "QQQ", "name": "Invesco QQQ", "shares": 4, "cost_krw": 2600000 }
+      ]
+    }
+  ]
+}

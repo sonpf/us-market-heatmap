@@ -1,0 +1,135 @@
+:root {
+  --bg: #f3f4f4; --fg: #1c2024; --muted: #636b73; --line: #d5d8db;
+  --panel: #ffffff; --tile-flat: #3c4045; --accent: #2f5d8a;
+  --up: #1f8a55; --down: #c43a3a;
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #17191b; --fg: #e6e8ea; --muted: #9aa2a9; --line: #33383c;
+    --panel: #212427; --tile-flat: #3c4045; --accent: #86b1da;
+    --up: #4cc38a; --down: #ec6a6a;
+    color-scheme: dark;
+  }
+}
+* { box-sizing: border-box; }
+[hidden] { display: none !important; } /* nav·버튼의 display가 hidden을 덮어쓰지 않게 */
+html, body { height: 100%; }
+body {
+  margin: 0; padding: 10px max(12px, env(safe-area-inset-left, 0px));
+  background: var(--bg); color: var(--fg);
+  font: 14px/1.4 -apple-system, "Apple SD Gothic Neo", "Noto Sans KR", system-ui, sans-serif;
+  font-variant-numeric: tabular-nums;
+}
+body.center { display: grid; place-items: center; min-height: 100vh; }
+button { font: inherit; color: inherit; cursor: pointer; }
+header { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+header form { margin: 0; }
+nav { display: flex; flex-wrap: wrap; gap: 4px; }
+nav button { padding: 6px 12px; border: 1px solid var(--line); background: var(--panel); border-radius: 6px; }
+nav button.on { background: var(--accent); border-color: var(--accent); color: var(--panel); }
+button.plain { border: 0; background: none; color: var(--muted); padding: 6px; }
+#summary { display: flex; flex-wrap: wrap; gap: 4px 16px; margin: 10px 0; }
+#summary b { font-size: 18px; }
+#markets { display: flex; flex-wrap: wrap; gap: 2px 6px; margin-top: 10px; font-size: 13px; }
+#markets .mk { border: 0; background: none; padding: 3px 6px; border-radius: 6px; }
+#markets .session { align-self: center; display: inline-flex; align-items: center; gap: 6px; margin-left: 6px;
+  padding: 2px 10px; border: 1px solid var(--line); border-radius: 999px; font-size: 12px; color: var(--fg); }
+#markets .session i { width: 7px; height: 7px; border-radius: 50%; background: var(--muted); }
+#markets .session.regular i { background: var(--up); }
+#markets .session.pre i, #markets .session.post i { background: #d4a23a; }
+#map .skel { position: absolute; inset: 0; display: grid; grid-template-columns: 3fr 2fr; grid-template-rows: 1fr 1fr; gap: 2px; }
+#map .skel i { background: var(--tile-flat); opacity: .45; animation: pulse 1.4s ease-in-out infinite; }
+#map .skel i:first-child { grid-row: span 2; }
+#map .skel i:nth-child(4) { display: none; }
+#map .loading { position: absolute; top: 12px; left: 12px; margin: 0; }
+@keyframes pulse { 50% { opacity: .2; } }
+@media (prefers-reduced-motion: reduce) { #map .skel i { animation: none; } }
+#markets .brk { flex-basis: 100%; height: 0; }
+#markets .mk:hover { background: var(--panel); }
+.chart { margin-top: 12px; }
+.chart .ranges { display: flex; gap: 4px; margin-bottom: 6px; }
+.chart .ranges button { padding: 3px 10px; border: 1px solid var(--line); background: var(--panel); border-radius: 6px; font-size: 12px; }
+.chart .ranges button.on { background: var(--accent); border-color: var(--accent); color: var(--panel); }
+.chart .readout { min-height: 1.4em; font-size: 13px; }
+.chart svg { display: block; touch-action: pan-y; }
+.chart .grid { stroke: var(--line); stroke-width: 1; }
+.chart .base { stroke: var(--muted); stroke-width: 1; stroke-dasharray: 3 3; }
+.chart .axis { fill: var(--muted); font-size: 11px; }
+.chart .ln { fill: none; stroke-width: 2; stroke-linejoin: round; }
+.chart .ln.up { stroke: var(--up); } .chart .ln.down { stroke: var(--down); }
+.chart .cross { stroke: var(--muted); stroke-width: 1; }
+.chart .dot { stroke: var(--panel); stroke-width: 2; }
+.chart .dot.up { fill: var(--up); } .chart .dot.down { fill: var(--down); }
+.up { color: var(--up); } .down { color: var(--down); } .muted { color: var(--muted); }
+.warn { color: var(--down); font-weight: 600; }
+#periods { margin-bottom: 8px; }
+#map { position: relative; width: 100%; height: 68vh; min-height: 340px; overflow: hidden; }
+.tile {
+  position: absolute; padding: 6px; overflow: hidden; border: 1px solid var(--bg);
+  display: flex; flex-direction: column; gap: 1px; text-align: left; background: var(--tile-flat);
+  color: rgba(255, 255, 255, .86); line-height: 1.2;
+}
+.tile:focus-visible { outline: 2px solid var(--fg); outline-offset: -2px; }
+.tile .nm { font-weight: 600; }
+.tile .tag { font-size: 11px; opacity: .85; }
+.sector h2 { font-size: 14px; margin: 14px 0 6px; color: var(--muted); }
+.smap { position: relative; width: 100%; overflow: hidden; }
+#report details.report { margin-bottom: 10px; }
+.rswitch { margin: 10px 0 12px; }
+.rdaily { display: grid; grid-template-columns: minmax(280px, 360px) 1fr; gap: 20px; align-items: start; }
+/* 좌우 배치일 때만 달력이 스크롤을 따라온다. 한 줄 배치에서 따라오면 보고 글 위에 겹친다(11-08 사용자 화면). */
+.cal { position: sticky; top: 10px; background: var(--bg); }
+@media (max-width: 900px) { .rdaily { grid-template-columns: 1fr; } .cal { position: static; } }
+.calhead { display: flex; align-items: center; justify-content: space-between; margin-bottom: 6px; }
+.calhead button:disabled { opacity: .3; cursor: default; }
+.calgrid { display: grid; grid-template-columns: repeat(7, 1fr); gap: 3px; }
+.calgrid .wd { text-align: center; font-size: 12px; padding: 2px 0; }
+.calgrid .cd { min-height: 46px; border-radius: 6px; padding: 4px 5px; font-size: 12px; display: flex; flex-direction: column; justify-content: space-between; }
+.calgrid .cd.none { color: var(--muted); opacity: .55; }
+.calgrid .cd.has { border: 0; background: var(--tile-flat); color: rgba(255, 255, 255, .9); text-align: left; }
+.calgrid .cd.has .dn { font-weight: 600; }
+.calgrid .cd.has .dv { font-size: 11px; opacity: .9; }
+.calgrid .cd.sel { outline: 2px solid var(--fg); outline-offset: 1px; }
+.cal p.small { font-size: 12px; margin: 8px 0 0; }
+.rhead { display: flex; flex-wrap: wrap; gap: 4px 10px; align-items: baseline; margin: 2px 0 10px; }
+.rhead .rdate { color: var(--muted); font-size: 13px; }
+.rhead .rtitle { font-weight: 600; font-size: 16px; }
+.wpart { margin: 6px 0 16px; }
+.wpart h3 { font-size: 14px; margin: 4px 0 8px; }
+#report summary { cursor: pointer; padding: 8px 4px; display: flex; gap: 10px; align-items: baseline; }
+#report summary .rdate { color: var(--muted); font-size: 13px; }
+#report summary .rtitle { font-weight: 600; font-size: 15px; }
+.rcards { display: grid; grid-template-columns: repeat(auto-fill, minmax(340px, 1fr)); gap: 8px; }
+.rcard { background: var(--panel); border: 1px solid var(--line); border-radius: 8px; padding: 12px 14px; }
+.rcard.lead, .rcard.src { grid-column: 1 / -1; }
+.rcard.lead p { font-size: 15px; margin: 0; }
+.rcard.src { background: none; border: 0; padding: 0 4px; }
+.rcard h3 { font-size: 13px; color: var(--muted); margin: 0 0 8px; }
+.rcard p { margin: 0 0 6px; }
+.rcard p.item { padding-left: 12px; position: relative; }
+.rcard p.item::before { content: '·'; position: absolute; left: 2px; color: var(--muted); }
+.rcard p.arrow { color: var(--muted); }
+.rcard .small { font-size: 12px; }
+.rcard b.up, .rcard b.down { font-weight: 600; }
+.rcard button.name { border: 0; background: none; padding: 0; color: inherit; text-decoration: underline dotted; text-underline-offset: 3px; }
+#detail {
+  position: fixed; right: 0; top: 0; bottom: 0; width: min(380px, 100%); padding: 16px;
+  padding-bottom: calc(16px + env(safe-area-inset-bottom, 0px));
+  background: var(--panel); border-left: 1px solid var(--line); overflow-y: auto; z-index: 5;
+}
+#detail h2 { margin: 0 0 2px; font-size: 18px; }
+#detail h3 { margin: 16px 0 6px; font-size: 13px; color: var(--muted); }
+#detail table { width: 100%; border-collapse: collapse; }
+#detail td { padding: 3px 0; vertical-align: top; }
+#detail td:last-child { text-align: right; white-space: nowrap; padding-left: 8px; }
+#detail ul { margin: 0; padding-left: 18px; }
+#detail li { margin-bottom: 10px; }
+#detail li .sum { font-size: 13px; margin: 2px 0; }
+#detail a { color: var(--accent); }
+#detail .close { float: right; }
+footer { color: var(--muted); font-size: 12px; margin-top: 10px; }
+.box { display: grid; gap: 10px; width: min(340px, 90vw); }
+.box h1 { font-size: 20px; margin: 0; }
+.box input, .box button { font: inherit; padding: 10px; border: 1px solid var(--line); border-radius: 6px; background: var(--panel); color: var(--fg); }
+.box .err { color: var(--down); margin: 0; min-height: 1.4em; }
